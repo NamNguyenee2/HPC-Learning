@@ -1,1 +1,1 @@
-This REPO is for codinggggg.
+This REPO is for coding.
