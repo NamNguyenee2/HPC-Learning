@@ -88,55 +88,63 @@ def square(x):
 
 
 
-#---- Automatic Vectoriztion
+# #---- Automatic Vectoriztion
 
+# key = jax.random.key(42)
+
+# W = jax.random.normal(key, shape=(150, 100)) # 100 values per input sample, 150 neurons in the next layer
+# X = jax.random.normal(key, shape=(10, 100)) # 50 input features per sample, 100 samples
+
+# def calculate_output(x):
+#     return jnp.dot(W, x)
+
+# def batched_calculation_loop(X):
+#     return jnp.stack([calculate_output(x) for x in X])
+
+# def batched_calculation_manual(X):
+#     return jnp.dot(X, W.T)
+
+# batched_calculation_vmap = jax.vmap(calculate_output)
+
+# start = time.perf_counter()
+# batched_calculation_loop(X)
+# end = time.perf_counter()
+# print('time for batched_calculation_loop:', end - start)
+
+# start = time.perf_counter()
+# batched_calculation_loop(X)
+# end = time.perf_counter()
+# print('time for batched_calculation_loop second:', end - start)
+
+# start = time.perf_counter()
+# batched_calculation_loop(X)
+# end = time.perf_counter()
+# print('time for batched_calculation_loop third:', end - start)
+
+# start = time.perf_counter()
+# batched_calculation_manual(X)
+# end = time.perf_counter()
+# print('time for batched_calculation_manual:', end - start)
+
+# start = time.perf_counter()
+# batched_calculation_vmap(X)
+# end = time.perf_counter()
+# print('time for batched_calculation_vmap:', end - start)
+
+# start = time.perf_counter()
+# batched_calculation_vmap(X)
+# end = time.perf_counter()
+# print('time for batched_calculation_vmap second:', end - start)
+
+
+# print(np.testing.assert_allclose(batched_calculation_loop(X), batched_calculation_manual(X), atol=1E-4, rtol=1E-4))
+# print(np.testing.assert_allclose(batched_calculation_loop(X), batched_calculation_vmap(X), atol=1E-4, rtol=1E-4))
+
+
+# Randomness
 key = jax.random.key(42)
 
-W = jax.random.normal(key, shape=(150, 100)) # 100 values per input sample, 150 neurons in the next layer
-X = jax.random.normal(key, shape=(10, 100)) # 50 input features per sample, 100 samples
+keys = jax.random.split(key, 5)
 
-def calculate_output(x):
-    return jnp.dot(W, x)
-
-def batched_calculation_loop(X):
-    return jnp.stack([calculate_output(x) for x in X])
-
-def batched_calculation_manual(X):
-    return jnp.dot(X, W.T)
-
-batched_calculation_vmap = jax.vmap(calculate_output)
-
-start = time.perf_counter()
-batched_calculation_loop(X)
-end = time.perf_counter()
-print('time for batched_calculation_loop:', end - start)
-
-start = time.perf_counter()
-batched_calculation_loop(X)
-end = time.perf_counter()
-print('time for batched_calculation_loop second:', end - start)
-
-start = time.perf_counter()
-batched_calculation_loop(X)
-end = time.perf_counter()
-print('time for batched_calculation_loop third:', end - start)
-
-start = time.perf_counter()
-batched_calculation_manual(X)
-end = time.perf_counter()
-print('time for batched_calculation_manual:', end - start)
-
-start = time.perf_counter()
-batched_calculation_vmap(X)
-end = time.perf_counter()
-print('time for batched_calculation_vmap:', end - start)
-
-start = time.perf_counter()
-batched_calculation_vmap(X)
-end = time.perf_counter()
-print('time for batched_calculation_vmap second:', end - start)
-
-
-print(np.testing.assert_allclose(batched_calculation_loop(X), batched_calculation_manual(X), atol=1E-4, rtol=1E-4))
-print(np.testing.assert_allclose(batched_calculation_loop(X), batched_calculation_vmap(X), atol=1E-4, rtol=1E-4))
-# Randomness
+print('key:', key)
+print('keys:', keys)
